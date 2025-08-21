@@ -1,0 +1,40 @@
+# Data paths
+data:
+  train_path: "data/train.csv"
+  test_path: "data/test.csv"
+  output_path: "output/"
+
+# Model parameters
+model:
+  name: "xgboost"
+  params:
+    learning_rate: 0.1
+    max_depth: 6
+    n_estimators: 1000
+    objective: "reg:squarederror"
+    early_stopping_rounds: 50
+    eval_metric: "rmse"
+
+# Training parameters
+training:
+  test_size: 0.2
+  random_state: 42
+  target_column: "signal_strength"
+  feature_columns:
+    - "distance"
+    - "walls"
+    - "floor"
+    - "tx_power"
+    - "antenna_gain"
+
+# Feature engineering
+features:
+  scaling: "standard"
+  categorical_encoding: "label"
+
+# Logging
+logging:
+  log_level: "INFO"
+  save_model: true
+  model_path: "models/best_model.pkl"
+  metrics_path: "metrics/training_metrics.json"
